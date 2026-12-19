@@ -20,14 +20,29 @@ for dens, px in (('mdpi', 48), ('hdpi', 72), ('xhdpi', 96), ('xxhdpi', 144), ('x
         out.save('%s/mipmap-%s/%s' % (res, dens, name))
 shutil.rmtree(res + '/mipmap-anydpi-v26', ignore_errors=True)
 
-home = os.path.expanduser('~/.android')
-os.makedirs(home, exist_ok=True)
-shutil.copy('android-keystore/debug.keystore', home + '/debug.keystore')
+# cheia fixă de semnare, setată DIRECT în build.gradle
+# (copierea în ~/.android/debug.keystore era ignorată de Gradle pe GitHub: fiecare build primea altă cheie
+#  și Android refuza instalarea peste versiunea veche)
+shutil.copy('android-keystore/debug.keystore', 'android/app/etime.keystore')
 # numar intern de versiune = numarul build-ului: telefonul recunoaste noul .apk ca actualizare reala
 num = os.environ.get('BUILD_NUM', '1')
 g = open('android/app/build.gradle').read()
 g2 = re.sub(r'versionCode \d+', 'versionCode ' + num, g)
 g2 = re.sub(r'versionName "[^"]*"', 'versionName "1.0.' + num + '"', g2)
 assert g2 != g or num == '1'
+cfg = ("    signingConfigs {\n"
+       "        fixa {\n"
+       "            storeFile file('etime.keystore')\n"
+       "            storePassword 'android'\n"
+       "            keyAlias 'androiddebugkey'\n"
+       "            keyPassword 'android'\n"
+       "        }\n"
+       "    }\n"
+       "    buildTypes {\n"
+       "        debug {\n"
+       "            signingConfig signingConfigs.fixa\n"
+       "        }\n")
+g2, n = re.subn(r'[ \t]*buildTypes\s*\{[ \t]*\n', lambda m: cfg, g2, count=1)
+assert n == 1, 'nu gasesc buildTypes in build.gradle'
 open('android/app/build.gradle', 'w').write(g2)
 print('Android pregatit, versionCode', num)
