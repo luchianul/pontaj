@@ -453,7 +453,9 @@ input[type="date"], input[type="time"] { min-width: 0; max-width: 100%; }
 .speed-dial-container {
   position: fixed; bottom: calc(var(--nav-h) + var(--safe-bottom) + 16px); right: 16px; z-index: 999;
   display: flex; flex-direction: column; align-items: flex-end; gap: 0;
+  pointer-events: none;   /* zona invizibilă a meniului nu mai acoperă creionul/coșul de sub ea */
 }
+.speed-dial-container .fab-main { pointer-events: auto; }
 .speed-dial-backdrop { position: fixed; inset: 0; z-index: 997; background: rgba(15,23,42,0); display: none; }
 .speed-dial-container.open ~ .speed-dial-backdrop, .speed-dial-backdrop.show { display: block; }
 .speed-dial-actions {
