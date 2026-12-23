@@ -1496,7 +1496,7 @@ function buildCardJurnalHTML(r, cash) {
     '<div class="d-flex justify-content-between align-items-start mb-2 j-head">' +
       '<div class="j-main">' +
         '<div class="card-title"><span class="j-zi">' + r[0] + '</span> <span class="j-data">' + fmtData(r[1]) + '</span> ' +
-          (cash ? '<span class="badge-cash j-status"><i class="bi bi-cash-stack"></i> CODE 2</span>' : '<span class="badge-norm j-status">Standard</span>') + '</div>' +
+          (cash ? '<span class="badge-cash j-status">CODE 2</span>' : '<span class="badge-norm j-status">Standard</span>') + '</div>' +
         '<div class="card-subtitle j-loc">' + (r[4] || 'Fără locație') + '</div>' +
       '</div>' +
     '</div>' +
@@ -1818,7 +1818,7 @@ function renderStats(statsArray) {
           '<div>' +
             (!esteVerde ?
               '<button class="btn btn-sm" onclick="confirmaPlata(\'' + sapt + '\', \'' + anSelectat + '\')" style="background: var(--danger); color: white; border-radius: var(--r-xs); padding: 8px 14px; font-weight: 600; font-size: 12px;"><i class="bi bi-cash"></i> ÎNCASEAZĂ</button>' :
-              '<span class="badge-cash" style="background: var(--cash);"><i class="bi bi-check-circle-fill"></i> ' + (estePlatitManual ? 'INCASAT' : 'CODE 2') + '</span>'
+              '<span class="badge-cash" style="background: var(--cash);">' + (estePlatitManual ? '<i class="bi bi-check-circle-fill"></i> INCASAT' : 'CODE 2') + '</span>'
             ) +
           '</div>' +
         '</div>' +
@@ -1923,7 +1923,7 @@ function buildCheckboxList() {
     var used = usedWeeks.has(String(w));
     var cheie = w + "_" + an;
     var status = statusSaptamani[cheie] || "RESTANT";
-    var statusLabel = status === "Platit" ? '✓ Încasat' : status === "CASH" ? '⚡ Code 2' : '⏳ Restant';
+    var statusLabel = status === "Platit" ? '✓ Încasat' : status === "CASH" ? 'Code 2' : '⏳ Restant';
     var statusColor = status === "Platit" ? 'var(--cash)' : status === "CASH" ? 'var(--accent)' : 'var(--danger)';
     var indisponibil = used || status === 'CASH';
 
@@ -2026,7 +2026,7 @@ function renderFacturi() {
       cardClass = "factura-incasat";
       totalIncasat += f.totalC;
     } else if (nrCash === total) {
-      badgeHtml = '<span class="badge-factura-cash"><i class="bi bi-cash-stack"></i> CODE 2</span>';
+      badgeHtml = '<span class="badge-factura-cash">CODE 2</span>';
       cardClass = "factura-cash";
       totalCash += f.totalC;
     } else if (nrRestante === 0) {
@@ -2055,7 +2055,7 @@ function renderFacturi() {
 
       var dotColor, stLabel;
       if (st === "Platit") { dotColor = "var(--cash)"; stLabel = '<span style="font-size:0.72rem;font-weight:700;color:var(--cash);background:var(--cash-soft);padding:2px 8px;border-radius:8px;">✓ Încasat</span>'; }
-      else if (st === "CASH") { dotColor = "var(--accent)"; stLabel = '<span style="font-size:0.72rem;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:8px;">⚡ Code 2</span>'; }
+      else if (st === "CASH") { dotColor = "var(--accent)"; stLabel = '<span style="font-size:0.72rem;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:8px;">Code 2</span>'; }
       else { dotColor = "var(--danger)"; stLabel = '<span style="font-size:0.72rem;font-weight:700;color:var(--danger);background:var(--danger-soft);padding:2px 8px;border-radius:8px;">⏳ Restant</span>'; }
 
       html += '<div class="sapt-row">' +
