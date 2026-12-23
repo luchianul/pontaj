@@ -1011,7 +1011,7 @@ input[type="date"], input[type="time"] { min-width: 0; max-width: 100%; }
     <div class="kpi-card">
       <div class="kpi-top"><span class="kpi-icon" style="--c:var(--cash);--cs:var(--cash-soft)"><i class="bi bi-cash-coin"></i></span><span class="kpi-name">Încasări săptămâna aceasta</span></div>
       <div class="kpi-num" id="kpi-incasari-sapt" style="color:var(--cash)">0 €</div>
-      <div class="kpi-sub">Fără plățile cash</div>
+      <div class="kpi-sub">Fără plățile Code 2</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-top"><span class="kpi-icon" style="--c:var(--danger);--cs:var(--danger-soft)"><i class="bi bi-receipt"></i></span><span class="kpi-name">Facturi neplătite</span></div>
@@ -1129,7 +1129,7 @@ input[type="date"], input[type="time"] { min-width: 0; max-width: 100%; }
   <div class="kpi-row kpi-3">
     <div class="kpi"><div class="kpi-label">Restant</div><div id="fact-total-restant" class="kpi-value tone-danger">0 €</div></div>
     <div class="kpi"><div class="kpi-label">Încasat</div><div id="fact-total-incasat" class="kpi-value tone-cash">0 €</div></div>
-    <div class="kpi"><div class="kpi-label">Cash</div><div id="fact-total-cash" class="kpi-value tone-accent">0 €</div></div>
+    <div class="kpi"><div class="kpi-label">Code 2</div><div id="fact-total-cash" class="kpi-value tone-accent">0 €</div></div>
   </div>
 
   <button type="button" class="btn-block-primary" onclick="toggleFormFactura()">
@@ -1322,7 +1322,7 @@ input[type="date"], input[type="time"] { min-width: 0; max-width: 100%; }
           <div class="fg">
             <label class="lbl" for="isCash">Tip plată</label>
             <div class="cash-toggle form-check form-switch">
-              <label for="isCash">CASH</label>
+              <label for="isCash">CODE 2</label>
               <input class="form-check-input" type="checkbox" id="isCash">
             </div>
           </div>
@@ -1496,7 +1496,7 @@ function buildCardJurnalHTML(r, cash) {
     '<div class="d-flex justify-content-between align-items-start mb-2 j-head">' +
       '<div class="j-main">' +
         '<div class="card-title"><span class="j-zi">' + r[0] + '</span> <span class="j-data">' + fmtData(r[1]) + '</span> ' +
-          (cash ? '<span class="badge-cash j-status"><i class="bi bi-cash-stack"></i> CASH</span>' : '<span class="badge-norm j-status">Standard</span>') + '</div>' +
+          (cash ? '<span class="badge-cash j-status"><i class="bi bi-cash-stack"></i> CODE 2</span>' : '<span class="badge-norm j-status">Standard</span>') + '</div>' +
         '<div class="card-subtitle j-loc">' + (r[4] || 'Fără locație') + '</div>' +
       '</div>' +
     '</div>' +
@@ -1811,14 +1811,14 @@ function renderStats(statsArray) {
             '<div class="stat-subtitle" style="font-size:12.5px;color:var(--text-muted);font-weight:600;">Săptămâna ' + sapt + '</div>' +
             '<div style="font-size: 1.35rem; color: ' + culoareTextSuma + '; font-weight: 700; letter-spacing: -0.02em;">' +
               ((valoareSuma <= 0 && !estePlatitManual) ?
-  'PLĂTIT CASH<br><span style="font-size:0.72rem; font-weight:700; color:var(--accent);">' + (parseFloat(s[3]) || 0).toFixed(2) + ' €</span>'
+  'PLĂTIT CODE 2<br><span style="font-size:0.72rem; font-weight:700; color:var(--accent);">' + (parseFloat(s[3]) || 0).toFixed(2) + ' €</span>'
   : valoareSuma.toFixed(2) + ' €') +
             '</div>' +
           '</div>' +
           '<div>' +
             (!esteVerde ?
               '<button class="btn btn-sm" onclick="confirmaPlata(\'' + sapt + '\', \'' + anSelectat + '\')" style="background: var(--danger); color: white; border-radius: var(--r-xs); padding: 8px 14px; font-weight: 600; font-size: 12px;"><i class="bi bi-cash"></i> ÎNCASEAZĂ</button>' :
-              '<span class="badge-cash" style="background: var(--cash);"><i class="bi bi-check-circle-fill"></i> ' + (estePlatitManual ? 'INCASAT' : 'CASH') + '</span>'
+              '<span class="badge-cash" style="background: var(--cash);"><i class="bi bi-check-circle-fill"></i> ' + (estePlatitManual ? 'INCASAT' : 'CODE 2') + '</span>'
             ) +
           '</div>' +
         '</div>' +
@@ -1923,7 +1923,7 @@ function buildCheckboxList() {
     var used = usedWeeks.has(String(w));
     var cheie = w + "_" + an;
     var status = statusSaptamani[cheie] || "RESTANT";
-    var statusLabel = status === "Platit" ? '✓ Încasat' : status === "CASH" ? '⚡ Cash' : '⏳ Restant';
+    var statusLabel = status === "Platit" ? '✓ Încasat' : status === "CASH" ? '⚡ Code 2' : '⏳ Restant';
     var statusColor = status === "Platit" ? 'var(--cash)' : status === "CASH" ? 'var(--accent)' : 'var(--danger)';
     var indisponibil = used || status === 'CASH';
 
@@ -2026,7 +2026,7 @@ function renderFacturi() {
       cardClass = "factura-incasat";
       totalIncasat += f.totalC;
     } else if (nrCash === total) {
-      badgeHtml = '<span class="badge-factura-cash"><i class="bi bi-cash-stack"></i> CASH</span>';
+      badgeHtml = '<span class="badge-factura-cash"><i class="bi bi-cash-stack"></i> CODE 2</span>';
       cardClass = "factura-cash";
       totalCash += f.totalC;
     } else if (nrRestante === 0) {
@@ -2055,7 +2055,7 @@ function renderFacturi() {
 
       var dotColor, stLabel;
       if (st === "Platit") { dotColor = "var(--cash)"; stLabel = '<span style="font-size:0.72rem;font-weight:700;color:var(--cash);background:var(--cash-soft);padding:2px 8px;border-radius:8px;">✓ Încasat</span>'; }
-      else if (st === "CASH") { dotColor = "var(--accent)"; stLabel = '<span style="font-size:0.72rem;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:8px;">⚡ Cash</span>'; }
+      else if (st === "CASH") { dotColor = "var(--accent)"; stLabel = '<span style="font-size:0.72rem;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:8px;">⚡ Code 2</span>'; }
       else { dotColor = "var(--danger)"; stLabel = '<span style="font-size:0.72rem;font-weight:700;color:var(--danger);background:var(--danger-soft);padding:2px 8px;border-radius:8px;">⏳ Restant</span>'; }
 
       html += '<div class="sapt-row">' +
